@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
-:root {
+/* :root {
   --background: #ffffff;
   --foreground: #171717;
-}
+} */
 
-@theme inline {
+/* @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
+} */
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
-}
+} */
 
-body {
+/* body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+} */
+
+
+:root {
+  --background: #F5F6F6;
+  --foreground: #0E1A2F;
+
+  --primary: #264C95;           /* Blue */
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #0C6D4F;         /* Green */
+  --secondary-foreground: #FFFFFF;
+
+  --accent: #CA1328;            /* Red */
+  --accent-foreground: #FFFFFF;
+
+  --muted: #B9C5C8;
+  --muted-foreground: #264C95;
+
+  --card: #FFFFFF;
+  --card-foreground: #0E1A2F;
+
+  --border: #B9C5C8;
+  --input: #B9C5C8;
+}
+
+
+.dark {
+  --background: #0E1A2F;        /* deep navy */
+  --foreground: #F5F6F6;
+
+  --primary: #3B66C0;           /* lighter brand blue */
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #0FA878;         /* brighter brand green */
+  --secondary-foreground: #FFFFFF;
+
+  --accent: #FF364A;            /* brighter red for dark UI */
+  --accent-foreground: #FFFFFF;
+
+  --muted: #1B2B46;
+  --muted-foreground: #B9C5C8;
+
+  --card: #142033;
+  --card-foreground: #F5F6F6;
+
+  --border: #2A3D5A;
+  --input: #2A3D5A;
+}
+
+
+
+
+@theme {
+  --font-inter: "Inter", sans-serif;
+  --font-playfair: "Playfair Display", serif;
+}
+
+h1,h2,h3,h4,h5,h6{
+  font-family: var(--font-playfair);
+}
+
+section{
+  /* padding-left:20px; */
+  /* padding-right: 20px; */
+}
+.container{
+  max-width:1240px;
+  margin-left:auto;
+  margin-right:auto;
+  padding-left:20px;
+  padding-right: 20px;  
+}
+
+
+
+@layer components {
+  .nav-underline {
+    @apply relative after:absolute after:-bottom-1 after:h-[3px] after:bg-black
+    after:transition-all after:duration-300 after:left-1/2 after:w-0
+    hover:after:w-full hover:after:left-0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.rich_text ul{
+  list-style: circle;
+}
+
+@layer utilities {
+  .bg-primary-gradient {
+    @apply bg-linear-to-br from-blue-50 to-indigo-50;
+  }
 }
